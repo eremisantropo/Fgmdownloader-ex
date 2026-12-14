@@ -1,0 +1,19 @@
+name: Package Firefox extension
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check popup.js
+      - run: python -m json.tool manifest.json > /dev/null
+      - run: zip FGMDownloader-EX-unsigned.xpi manifest.json popup.html popup.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FGMDownloader-EX-unsigned
+          path: FGMDownloader-EX-unsigned.xpi
